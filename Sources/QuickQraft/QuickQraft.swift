@@ -5,14 +5,16 @@ import CoreImage
 import UIKit
 
 public class QuickQraft {
-    public static func image(_ input: String, correctionLevel: String = "H") -> UIImage {
+    public static func image(_ input: String, correctionLevel: String = "H", size: Int = 1024) -> UIImage {
         let inputData = input.data(using: .utf8)!
         let qrFilter = CIFilter(name: "CIQRCodeGenerator",
                                 parameters: ["inputMessage": inputData,
                                              "inputCorrectionLevel": correctionLevel])
         let ciImage = qrFilter!.outputImage!
         
-        let sizeTransform = CGAffineTransform(scaleX: 10, y: 10)
+        let scale = CGFloat(size) / ciImage.extent.width
+        
+        let sizeTransform = CGAffineTransform(scaleX: scale, y: scale)
         let scaledCiImage = ciImage.transformed(by: sizeTransform)
         
         let context = CIContext()
